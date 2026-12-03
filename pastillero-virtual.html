@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#70bced" name="theme-color"/>
+<title>
+   VitaCare | Pastillero virtual
+  </title>
+<link href="img/logo.jpeg" rel="icon" type="image/jpeg"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body data-page="pastillero-virtual">
+<div class="announcement">
+   Organizado hoy, saludable mañana
+   <span>
+    VitaCare
+   </span>
+</div>
+<header class="site-header">
+<nav aria-label="Navegación principal" class="navbar">
+<a class="brand-container" href="index.html">
+<img alt="Logo de VitaCare" class="brand-logo" src="img/logo.jpeg"/>
+<span class="brand-name">
+      Vita
+      <span>
+       Care
+      </span>
+</span>
+</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" id="menuToggle" type="button">
+     ☰
+    </button>
+<ul class="nav-links" id="navLinks">
+<li>
+<a href="index.html">
+       Inicio
+      </a>
+</li>
+<li>
+<a aria-current="page" class="active" href="pastillero-virtual.html">
+       Pastillero virtual
+      </a>
+</li>
+<li class="has-dropdown" id="dropdownBtn">
+<div class="dropdown-title">
+<a href="producto.html">
+        Productos
+       </a>
+<button aria-expanded="false" aria-label="Mostrar categorías" class="dropdown-toggle" type="button">
+        ⌄
+       </button>
+</div>
+<ul class="dropdown-menu">
+<li>
+<a href="producto-pastillero.html">
+         Pastilleros
+        </a>
+</li>
+<li>
+<a href="medicamentos.html">
+         Medicamentos
+        </a>
+</li>
+<li>
+<a href="curacion.html">
+         Objetos de curación
+        </a>
+</li>
+<li>
+<a href="apoyo.html">
+         Dispositivos de apoyo
+        </a>
+</li>
+<li><a href="salud-sexual-productos.html">Productos de salud sexual</a></li></ul>
+</li>
+<li><a href="salud-sexual.html">Salud sexual</a></li><li>
+<a href="soluciones.html">
+       Soluciones
+      </a>
+</li>
+<li>
+<a href="nosotros.html">
+       Nosotros
+      </a>
+</li>
+</ul>
+<div class="nav-actions">
+<a class="btn btn-outline nav-action-button" href="login.html" id="userStatusBtn">
+      Mi cuenta
+     </a>
+<a class="btn btn-blue nav-action-button" href="carrito.html">
+      Carrito
+      <span class="cart-badge" id="cart-count">
+       0
+      </span>
+</a>
+</div>
+</nav>
+</header>
+<main>
+<section class="page-intro">
+<div class="container">
+<span class="eyebrow">
+      HERRAMIENTA DE ORGANIZACIÓN
+     </span>
+<h1>Control de medicamentos VitaCare</h1>
+<p>Organiza tus tratamientos, confirma tus tomas y consulta las existencias que registraste. Complemento digital del pastillero inteligente.</p>
+</div>
+</section>
+<section class="section container">
+<div class="inline-warning" id="userWarning">
+<strong>Inicia sesión</strong>
+     para guardar tus medicamentos y recordatorios.
+     <a href="login.html">
+      Ir a mi cuenta →
+     </a>
+</div>
+<div class="planner-heading">
+<div>
+<span class="eyebrow">
+       RECORDATORIOS
+      </span>
+<h2>Agenda, recordatorios y existencias</h2>
+<p>Gestiona tus medicamentos y consulta cuándo debes reponerlos, sin modificar las indicaciones de tu profesional de salud.</p>
+</div>
+<div class="action-row">
+<button class="btn btn-blue" data-independent="" id="notificationsEnable" type="button">Activar notificaciones</button>
+<button class="btn btn-outline" data-independent="" id="testAlarm" type="button">Probar alerta sonora</button>
+</div>
+</div>
+<p class="subtle-note">Las alertas sonoras y visuales del navegador requieren que VitaCare permanezca abierto. Esta página no detecta pastillas físicamente ni está conectada al prototipo electrónico.</p>
+<p class="form-status" hidden="" id="pastilleroStatus" role="status">
+</p>
+<div aria-label="Pantalla digital del pastillero virtual" class="info-columns">
+<article class="info-panel">
+<span class="eyebrow">PANTALLA DIGITAL · SIMULACIÓN WEB</span>
+<h2 id="digitalClock">--:--</h2>
+<p id="digitalDate">Fecha actual</p>
+<p>Hora y fecha de este dispositivo; representación del LCD u OLED propuesto.</p>
+</article>
+<article class="info-panel">
+<span class="eyebrow">PRÓXIMA DOSIS</span>
+<p id="digitalNext">Sin programación</p>
+<p>Se calcula con los horarios y la duración registrados.</p>
+</article>
+<article class="info-panel">
+<span class="eyebrow">ESTADO DEL PROTOTIPO</span>
+<h2>Diseño conceptual</h2>
+<p>El dispositivo físico propone pantalla, botón, alertas, siete bandejas removibles, un espacio EXTRA y partidor de pastillas. La conexión física aún no está implementada.</p>
+</article>
+</div><div class="planner-layout">
+<div class="planner-form-panel">
+<span class="eyebrow">
+       NUEVA PROGRAMACIÓN
+      </span>
+<h2>Registrar un tratamiento</h2>
+<form id="medForm">
+<div class="form-field">
+<label for="medName">Nombre del medicamento (según indicación profesional)</label>
+<input id="medName" placeholder="Ej. Paracetamol 500 mg" required="" type="text"/>
+</div>
+<div class="form-field">
+<label for="medTime">Primera hora programada</label>
+<input id="medTime" required="" type="time"/>
+</div>
+<div class="form-field">
+<label for="medInterval">
+         Frecuencia de las tomas
+        </label>
+<select id="medInterval"><option value="24">Una vez al día (cada 24 horas)</option>
+<option value="4">
+          Cada 4 horas
+         </option>
+<option value="6">
+          Cada 6 horas
+         </option>
+<option value="8">
+          Cada 8 horas
+         </option>
+<option value="12">
+          Cada 12 horas
+         </option>
+</select>
+</div><div class="form-field">
+<label for="medDoseQuantity">Cantidad de pastillas por toma</label>
+<input id="medDoseQuantity" max="50" min="1" required="" step="1" type="number" value="1"/>
+</div>
+<div class="form-field">
+<label for="medStart">Fecha de inicio del tratamiento</label>
+<input id="medStart" required="" type="date"/>
+</div>
+<div class="form-field">
+<label for="medDuration">Duración del tratamiento en días</label>
+<input id="medDuration" max="3650" min="1" required="" step="1" type="number" value="30"/>
+</div>
+<div class="form-field">
+<label for="medStock">Pastillas disponibles actualmente</label>
+<input id="medStock" max="100000" min="0" required="" step="1" type="number" value="0"/>
+</div>
+<div class="form-field">
+<label for="medMinStock">Avisar al llegar a esta cantidad</label>
+<input id="medMinStock" max="100000" min="0" required="" step="1" type="number" value="3"/>
+</div>
+<div class="form-field">
+<label for="medCompartment">Ubicación en el pastillero</label>
+<select id="medCompartment"><option value="Semanal">Compartimentos de la semana</option><option value="EXTRA">Compartimento EXTRA</option></select>
+</div>
+<p class="subtle-note">Registra únicamente los horarios y cantidades indicados para tu tratamiento. La página descuenta existencias después de que confirmes una toma, no automáticamente.</p>
+<fieldset class="day-field">
+<legend>
+         Días de la semana
+        </legend>
+<div class="day-choices">
+<label class="day-choice">
+<input checked="" name="days" type="checkbox" value="Lunes"/>
+<span>
+           Lun
+          </span>
+</label>
+<label class="day-choice">
+<input checked="" name="days" type="checkbox" value="Martes"/>
+<span>
+           Mar
+          </span>
+</label>
+<label class="day-choice">
+<input checked="" name="days" type="checkbox" value="Miércoles"/>
+<span>
+           Mié
+          </span>
+</label>
+<label class="day-choice">
+<input checked="" name="days" type="checkbox" value="Jueves"/>
+<span>
+           Jue
+          </span>
+</label>
+<label class="day-choice">
+<input checked="" name="days" type="checkbox" value="Viernes"/>
+<span>
+           Vie
+          </span>
+</label>
+<label class="day-choice">
+<input checked="" name="days" type="checkbox" value="Sábado"/>
+<span>
+           Sáb
+          </span>
+</label>
+<label class="day-choice">
+<input checked="" name="days" type="checkbox" value="Domingo"/>
+<span>
+           Dom
+          </span>
+</label>
+</div>
+</fieldset>
+<div class="form-buttons">
+<button class="btn btn-green" id="medSubmit" type="submit">Registrar en mi pastillero</button>
+<button class="btn btn-outline" hidden="" id="cancelMedEdit" type="button">
+         Cancelar edición
+        </button>
+</div>
+</form>
+</div>
+<div class="today-panel">
+<span class="eyebrow">
+       HOY
+      </span>
+<div class="today-title">
+<div>
+<h2 id="todayHeading">Tomas del día</h2>
+<p id="todayDate">
+</p>
+</div>
+<span class="dose-progress" id="doseProgress">
+        0 / 0 tomas confirmadas
+       </span>
+</div>
+<div class="next-dose">
+<span>
+        PRÓXIMO RECORDATORIO
+       </span>
+<strong id="nextDoseText">
+        Sin horarios programados
+       </strong>
+</div>
+<div class="today-dose-list" id="todayDoseList">
+</div>
+</div>
+</div>
+<div class="weekly-section">
+<div class="section-heading">
+<div>
+<span class="eyebrow">ORGANIZADOR SEMANAL · 7 COMPARTIMENTOS</span>
+<h2>Compartimentos: lunes a domingo</h2>
+</div>
+<button class="btn btn-outline" hidden="" id="importLocalMeds" type="button">Importar medicamentos antiguos</button>
+</div>
+<div class="schedule-grid" id="weeklySchedule">
+</div><article aria-label="Compartimento adicional EXTRA" class="info-panel" id="extraCompartment"><strong>Compartimento EXTRA</strong></article>
+</div><section aria-label="Control de existencias" class="weekly-section">
+<div class="section-heading"><div><span class="eyebrow">REGISTRO MANUAL</span><h2>Existencias y reposición</h2></div><p>Las cantidades cambian al confirmar o deshacer una toma; también puedes actualizarlas al reponer medicamentos.</p></div>
+<div aria-live="polite" class="info-columns" id="stockList"></div>
+<p class="subtle-note">Los avisos son orientativos. Consulta opciones de adquisición en el <a class="text-link" href="medicamentos.html">catálogo de medicamentos</a>. No se realizan pedidos automáticos a farmacias.</p>
+</section>
+</section>
+</main>
+<div aria-labelledby="alarmMedName" aria-modal="true" class="alarm-overlay" id="alarmOverlay" role="alertdialog">
+<div class="alarm-card">
+<span class="eyebrow">
+     RECORDATORIO VITACARE
+    </span>
+<h2>
+     Hora de tu medicamento
+    </h2>
+<h3 id="alarmMedName">
+     Medicamento
+    </h3>
+<p id="alarmMedMeta">
+</p>
+<div class="action-row">
+<button class="btn btn-green" id="confirmAlarm" type="button">Confirmar toma y descontar existencias</button>
+<button class="btn btn-outline" id="snoozeAlarm" type="button">Posponer 10 minutos</button>
+</div>
+</div>
+</div>
+<footer class="site-footer">
+<div class="footer-container container">
+<div class="footer-about">
+<h3>
+      VitaCare
+     </h3>
+<p>
+      Organizado hoy, saludable mañana. Tu aliado en hábitos y organización para el cuidado de la salud.
+     </p>
+</div>
+<div>
+<h4>
+      Productos
+     </h4>
+<a href="producto-pastillero.html">
+      Pastilleros
+     </a>
+<a href="medicamentos.html">
+      Medicamentos
+     </a>
+<a href="curacion.html">
+      Objetos de curación
+     </a>
+<a href="apoyo.html">
+      Dispositivos de apoyo
+     </a>
+<a href="salud-sexual-productos.html">Productos de salud sexual</a></div>
+<div>
+<h4>
+      Explora
+     </h4>
+<a href="pastillero-virtual.html">
+      Pastillero virtual
+     </a>
+<a href="soluciones.html">
+      Soluciones
+     </a>
+<a href="nosotros.html">
+      Nosotros
+     </a>
+<a href="salud-sexual.html">Educación sexual</a></div>
+<div>
+<h4>
+      Contacto
+     </h4>
+<a href="mailto:soporte@vitacare.com">
+      soporte@vitacare.com
+     </a>
+</div>
+</div>
+<div class="footer-bottom container">
+<span>
+     © 2026 VitaCare. Todos los derechos reservados.
+    </span>
+<span>
+     Organizado hoy, saludable mañana.
+    </span>
+</div>
+</footer>
+<script defer="" src="auth.js">
+</script>
+<script defer="" src="cart.js">
+</script>
+<script defer="" src="imagenes-productos.js">
+</script>
+<script defer="" src="pagina-pastillero.js">
+</script>
+</body>
+</html>

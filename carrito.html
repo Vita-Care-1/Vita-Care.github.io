@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#70bced" name="theme-color"/>
+<title>
+   VitaCare | Carrito y ticket de compra
+  </title>
+<link href="img/logo.jpeg" rel="icon" type="image/jpeg"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body data-page="carrito">
+<div class="announcement">
+   Organizado hoy, saludable mañana
+   <span>
+    VitaCare
+   </span>
+</div>
+<header class="site-header">
+<nav aria-label="Navegación principal" class="navbar">
+<a class="brand-container" href="index.html">
+<img alt="Logo de VitaCare" class="brand-logo" src="img/logo.jpeg"/>
+<span class="brand-name">
+      Vita
+      <span>
+       Care
+      </span>
+</span>
+</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" id="menuToggle" type="button">
+     ☰
+    </button>
+<ul class="nav-links" id="navLinks">
+<li>
+<a href="index.html">
+       Inicio
+      </a>
+</li>
+<li>
+<a href="pastillero-virtual.html">
+       Pastillero virtual
+      </a>
+</li>
+<li class="has-dropdown" id="dropdownBtn">
+<div class="dropdown-title">
+<a href="producto.html">
+        Productos
+       </a>
+<button aria-expanded="false" aria-label="Mostrar categorías" class="dropdown-toggle" type="button">
+        ⌄
+       </button>
+</div>
+<ul class="dropdown-menu">
+<li>
+<a href="producto-pastillero.html">
+         Pastilleros
+        </a>
+</li>
+<li>
+<a href="medicamentos.html">
+         Medicamentos
+        </a>
+</li>
+<li>
+<a href="curacion.html">
+         Objetos de curación
+        </a>
+</li>
+<li>
+<a href="apoyo.html">
+         Dispositivos de apoyo
+        </a>
+</li>
+<li><a href="salud-sexual-productos.html">Productos de salud sexual</a></li></ul>
+</li>
+<li><a href="salud-sexual.html">Salud sexual</a></li><li>
+<a href="soluciones.html">
+       Soluciones
+      </a>
+</li>
+<li>
+<a href="nosotros.html">
+       Nosotros
+      </a>
+</li>
+</ul>
+<div class="nav-actions">
+<a class="btn btn-outline nav-action-button" href="login.html" id="userStatusBtn">
+      Mi cuenta
+     </a>
+<a class="btn btn-blue nav-action-button" href="carrito.html">
+      Carrito
+      <span class="cart-badge" id="cart-count">
+       0
+      </span>
+</a>
+</div>
+</nav>
+</header>
+<main>
+<section class="page-intro">
+<div class="container">
+<span class="eyebrow">
+      TU COMPRA
+     </span>
+<h1>
+      Tu carrito de compras
+     </h1>
+<p>
+      Revisa tus artículos, ajusta cantidades y genera un ticket de compra de demostración.
+     </p>
+</div>
+</section>
+<section class="section container">
+<div class="checkout-layout">
+<div class="checkout-products">
+<div class="checkout-section-title">
+<div>
+<span class="eyebrow">
+         PRODUCTOS SELECCIONADOS
+        </span>
+<h2>
+         Productos en tu carrito
+        </h2>
+<small id="cartItemsLabel">
+         0 artículos
+        </small>
+</div>
+<button class="text-danger" hidden="" id="clearCartBtn" type="button">
+        Vaciar carrito
+       </button>
+</div>
+<div class="cart-items" id="cart-items-container">
+</div>
+<a class="text-link" href="producto.html">
+       + Agregar más productos
+      </a>
+</div>
+<aside class="checkout-summary">
+<span class="eyebrow">
+       RESUMEN
+      </span>
+<h2>
+       Tu pedido
+      </h2>
+<div class="summary-line">
+<span>
+        Subtotal sin IVA
+       </span>
+<strong id="subtotal-val">
+        $0.00 MXN
+       </strong>
+</div>
+<div class="summary-line">
+<span>
+        IVA incluido (16%)
+       </span>
+<strong id="iva-val">
+        $0.00 MXN
+       </strong>
+</div>
+<div class="summary-line">
+<span>
+        Envío
+       </span>
+<strong>
+        GRATIS
+       </strong>
+</div>
+<div class="summary-line summary-total">
+<span>
+        Total
+       </span>
+<strong id="total-val">
+        $0.00 MXN
+       </strong>
+</div>
+<button class="btn btn-green form-submit" data-action="ticket" type="button">
+       Generar ticket de compra
+      </button>
+<p class="summary-note" id="cartSyncHint">
+       Inicia sesión para sincronizar tu carrito.
+      </p>
+<p class="form-status" hidden="" id="cartSyncStatus" role="alert">
+</p>
+</aside>
+</div>
+<section class="ticket-area" hidden="" id="ticket-section">
+<div class="ticket-paper" id="printable-ticket">
+<div class="ticket-head">
+<strong>
+        VITACARE S.A. DE C.V.
+       </strong>
+<p>
+        Organizado hoy, saludable mañana
+       </p>
+</div>
+<div class="ticket-meta">
+<span>
+        Ticket No.
+       </span>
+<strong id="ticket-id">
+        #VC-000000
+       </strong>
+<span>
+        Fecha
+       </span>
+<strong id="ticket-date">
+</strong>
+</div>
+<div class="ticket-labels">
+<span>
+        CANT / DESCRIPCIÓN
+       </span>
+<span>
+        IMPORTE
+       </span>
+</div>
+<div class="ticket-items-list" id="ticket-items-list">
+</div>
+<div class="ticket-amounts">
+<div>
+<span>
+         Subtotal sin IVA
+        </span>
+<span id="ticket-subtotal">
+         $0.00 MXN
+        </span>
+</div>
+<div>
+<span>
+         IVA 16%
+        </span>
+<span id="ticket-iva">
+         $0.00 MXN
+        </span>
+</div>
+<div class="ticket-total">
+<span>
+         TOTAL
+        </span>
+<strong id="ticket-total">
+         $0.00 MXN
+        </strong>
+</div>
+</div>
+<p class="ticket-thanks">
+       ¡Gracias por confiar en VitaCare!
+      </p>
+<p>
+       Ticket de demostración. No acredita un pago ni una compra procesada.
+      </p>
+</div>
+<div class="ticket-actions">
+<button class="btn btn-blue" data-action="print" type="button">
+       Imprimir ticket
+      </button>
+</div>
+</section>
+</section>
+</main>
+<footer class="site-footer">
+<div class="footer-container container">
+<div class="footer-about">
+<h3>
+      VitaCare
+     </h3>
+<p>
+      Organizado hoy, saludable mañana. Tu aliado en hábitos y organización para el cuidado de la salud.
+     </p>
+</div>
+<div>
+<h4>
+      Productos
+     </h4>
+<a href="producto-pastillero.html">
+      Pastilleros
+     </a>
+<a href="medicamentos.html">
+      Medicamentos
+     </a>
+<a href="curacion.html">
+      Objetos de curación
+     </a>
+<a href="apoyo.html">
+      Dispositivos de apoyo
+     </a>
+<a href="salud-sexual-productos.html">Productos de salud sexual</a></div>
+<div>
+<h4>
+      Explora
+     </h4>
+<a href="pastillero-virtual.html">
+      Pastillero virtual
+     </a>
+<a href="soluciones.html">
+      Soluciones
+     </a>
+<a href="nosotros.html">
+      Nosotros
+     </a>
+<a href="salud-sexual.html">Educación sexual</a></div>
+<div>
+<h4>
+      Contacto
+     </h4>
+<a href="mailto:soporte@vitacare.com">
+      soporte@vitacare.com
+     </a>
+</div>
+</div>
+<div class="footer-bottom container">
+<span>
+     © 2026 VitaCare. Todos los derechos reservados.
+    </span>
+<span>
+     Organizado hoy, saludable mañana.
+    </span>
+</div>
+</footer>
+<script defer="" src="auth.js">
+</script>
+<script defer="" src="cart.js">
+</script>
+<script defer="" src="imagenes-productos.js">
+</script>
+<script defer="" src="pagina-carrito.js">
+</script>
+</body>
+</html>

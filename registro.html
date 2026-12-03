@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#70bced" name="theme-color"/>
+<title>
+   VitaCare | Crear cuenta
+  </title>
+<link href="img/logo.jpeg" rel="icon" type="image/jpeg"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body data-page="registro">
+<div class="announcement">
+   Organizado hoy, saludable mañana
+   <span>
+    VitaCare
+   </span>
+</div>
+<header class="site-header">
+<nav aria-label="Navegación principal" class="navbar">
+<a class="brand-container" href="index.html">
+<img alt="Logo de VitaCare" class="brand-logo" src="img/logo.jpeg"/>
+<span class="brand-name">
+      Vita
+      <span>
+       Care
+      </span>
+</span>
+</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" id="menuToggle" type="button">
+     ☰
+    </button>
+<ul class="nav-links" id="navLinks">
+<li>
+<a href="index.html">
+       Inicio
+      </a>
+</li>
+<li>
+<a href="pastillero-virtual.html">
+       Pastillero virtual
+      </a>
+</li>
+<li class="has-dropdown" id="dropdownBtn">
+<div class="dropdown-title">
+<a href="producto.html">
+        Productos
+       </a>
+<button aria-expanded="false" aria-label="Mostrar categorías" class="dropdown-toggle" type="button">
+        ⌄
+       </button>
+</div>
+<ul class="dropdown-menu">
+<li>
+<a href="producto-pastillero.html">
+         Pastilleros
+        </a>
+</li>
+<li>
+<a href="medicamentos.html">
+         Medicamentos
+        </a>
+</li>
+<li>
+<a href="curacion.html">
+         Objetos de curación
+        </a>
+</li>
+<li>
+<a href="apoyo.html">
+         Dispositivos de apoyo
+        </a>
+</li>
+<li><a href="salud-sexual-productos.html">Productos de salud sexual</a></li></ul>
+</li>
+<li><a href="salud-sexual.html">Salud sexual</a></li><li>
+<a href="soluciones.html">
+       Soluciones
+      </a>
+</li>
+<li>
+<a href="nosotros.html">
+       Nosotros
+      </a>
+</li>
+</ul>
+<div class="nav-actions">
+<a class="btn btn-outline nav-action-button" href="login.html" id="userStatusBtn">
+      Mi cuenta
+     </a>
+<a class="btn btn-blue nav-action-button" href="carrito.html">
+      Carrito
+      <span class="cart-badge" id="cart-count">
+       0
+      </span>
+</a>
+</div>
+</nav>
+</header>
+<main>
+<section class="page-intro">
+<div class="container">
+<span class="eyebrow">
+      TU ESPACIO PERSONAL
+     </span>
+<h1>
+      Crear cuenta
+     </h1>
+<p>
+      Regístrate en VitaCare. Se requiere ser mayor de edad (18 años o más).
+     </p>
+</div>
+</section>
+<section class="section container auth-layout">
+<div class="auth-side">
+<span class="eyebrow">
+      MI VITACARE
+     </span>
+<h2>
+      Organiza tus tratamientos con tranquilidad.
+     </h2>
+<p>
+      Una cuenta para tus horarios de medicamentos y tu carrito, incluso si cambias de dispositivo.
+     </p>
+<div class="auth-side-mark">
+      VC
+      <span>
+       +
+      </span>
+</div>
+</div>
+<div class="auth-main">
+<div class="form-alert" id="alertBox" role="status">
+</div>
+<div class="auth-panel" hidden="" id="sessionProfile">
+<span class="eyebrow">
+       SESIÓN ACTIVA
+      </span>
+<h2 id="sessionUserName">
+</h2>
+<p class="muted" id="sessionUserGmail">
+</p>
+<button class="btn btn-outline" data-logout="" type="button">
+       Cerrar sesión
+      </button>
+</div>
+<div class="auth-panel" id="authFormContainer">
+<span class="eyebrow">
+       REGISTRO
+      </span>
+<h2>
+       Tu cuenta VitaCare
+      </h2>
+<p>
+       Completa tus datos para registrarte.
+      </p>
+<form id="registerForm">
+<div class="form-field">
+<label for="regAccount">
+         Número de cuenta / ID
+        </label>
+<input id="regAccount" placeholder="Ej. CUA-10293" required="" type="text"/>
+</div>
+<div class="form-field">
+<label for="regName">
+         Nombre completo
+        </label>
+<input autocomplete="name" id="regName" placeholder="Escribe tu nombre" required="" type="text"/>
+</div>
+<div class="form-field">
+<label for="regBirthDate">
+         Fecha de nacimiento (18+)
+        </label>
+<input autocomplete="bday" id="regBirthDate" required="" type="date"/>
+</div>
+<div class="form-field">
+<label for="regGmail">
+         Correo Gmail
+        </label>
+<input autocomplete="email" id="regGmail" placeholder="usuario@gmail.com" required="" type="email"/>
+</div>
+<div class="form-field">
+<label for="regPassword">
+         Contraseña
+        </label>
+<div class="password-control">
+<input autocomplete="new-password" id="regPassword" minlength="8" placeholder="Al menos 8 caracteres" required="" type="password"/>
+<button aria-label="Mostrar contraseña" aria-pressed="false" data-toggle-password="regPassword" type="button">
+          Mostrar
+         </button>
+</div>
+<div class="password-strength" id="passwordStrength">
+<span class="password-strength-bar" id="passwordStrengthBar">
+</span>
+</div>
+<small id="passwordStrengthLabel">
+         Usa al menos 8 caracteres.
+        </small>
+</div>
+<button class="btn btn-green form-submit" type="submit">
+        Registrar usuario
+       </button>
+</form>
+<p class="auth-switch">
+       ¿Ya tienes una cuenta?
+       <a href="login.html">
+        Inicia sesión aquí
+       </a>
+</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="footer-container container">
+<div class="footer-about">
+<h3>
+      VitaCare
+     </h3>
+<p>
+      Organizado hoy, saludable mañana. Tu aliado en hábitos y organización para el cuidado de la salud.
+     </p>
+</div>
+<div>
+<h4>
+      Productos
+     </h4>
+<a href="producto-pastillero.html">
+      Pastilleros
+     </a>
+<a href="medicamentos.html">
+      Medicamentos
+     </a>
+<a href="curacion.html">
+      Objetos de curación
+     </a>
+<a href="apoyo.html">
+      Dispositivos de apoyo
+     </a>
+<a href="salud-sexual-productos.html">Productos de salud sexual</a></div>
+<div>
+<h4>
+      Explora
+     </h4>
+<a href="pastillero-virtual.html">
+      Pastillero virtual
+     </a>
+<a href="soluciones.html">
+      Soluciones
+     </a>
+<a href="nosotros.html">
+      Nosotros
+     </a>
+<a href="salud-sexual.html">Educación sexual</a></div>
+<div>
+<h4>
+      Contacto
+     </h4>
+<a href="mailto:soporte@vitacare.com">
+      soporte@vitacare.com
+     </a>
+</div>
+</div>
+<div class="footer-bottom container">
+<span>
+     © 2026 VitaCare. Todos los derechos reservados.
+    </span>
+<span>
+     Organizado hoy, saludable mañana.
+    </span>
+</div>
+</footer>
+<script defer="" src="auth.js">
+</script>
+<script defer="" src="cart.js">
+</script>
+<script defer="" src="imagenes-productos.js">
+</script>
+</body>
+</html>
